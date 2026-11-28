@@ -6,6 +6,7 @@
 #include "task.h"
 #include "battle_transition.h"
 #include "fieldmap.h"
+#include "sigil_tiles.h"
 
 static EWRAM_DATA struct {
     const u16 *src;
@@ -1430,5 +1431,45 @@ void InitTilesetAnim_CeladonGym(void)
     sSecondaryTilesetAnimCounter = 0;
     sSecondaryTilesetAnimCounterMax = 256;
     sSecondaryTilesetAnimCallback = TilesetAnim_CeladonGym;
+}
+
+static const u16 sSigilFlower0[] = INCGFX_U16("data/tilesets/secondary/unused_1/anim/flower/0.png", ".4bpp");
+static const u16 sSigilFlower1[] = INCGFX_U16("data/tilesets/secondary/unused_1/anim/flower/1.png", ".4bpp");
+static const u16 sSigilFlower2[] = INCGFX_U16("data/tilesets/secondary/unused_1/anim/flower/2.png", ".4bpp");
+static const u16 sSigilFlower3[] = INCGFX_U16("data/tilesets/secondary/unused_1/anim/flower/3.png", ".4bpp");
+static const u16 *const sSigilFlower[] = { sSigilFlower0, sSigilFlower1, sSigilFlower2, sSigilFlower3 };
+
+static const u16 sSigilWater0[] = INCGFX_U16("data/tilesets/secondary/unused_1/anim/water/0.png", ".4bpp");
+static const u16 sSigilWater1[] = INCGFX_U16("data/tilesets/secondary/unused_1/anim/water/1.png", ".4bpp");
+static const u16 sSigilWater2[] = INCGFX_U16("data/tilesets/secondary/unused_1/anim/water/2.png", ".4bpp");
+static const u16 sSigilWater3[] = INCGFX_U16("data/tilesets/secondary/unused_1/anim/water/3.png", ".4bpp");
+static const u16 *const sSigilWater[] = { sSigilWater0, sSigilWater1, sSigilWater2, sSigilWater3 };
+
+static const u16 sSigilFlame0[] = INCGFX_U16("data/tilesets/secondary/unused_1/anim/flame/0.png", ".4bpp");
+static const u16 sSigilFlame1[] = INCGFX_U16("data/tilesets/secondary/unused_1/anim/flame/1.png", ".4bpp");
+static const u16 sSigilFlame2[] = INCGFX_U16("data/tilesets/secondary/unused_1/anim/flame/2.png", ".4bpp");
+static const u16 sSigilFlame3[] = INCGFX_U16("data/tilesets/secondary/unused_1/anim/flame/3.png", ".4bpp");
+static const u16 *const sSigilFlame[] = { sSigilFlame0, sSigilFlame1, sSigilFlame2, sSigilFlame3 };
+
+static void QueueSigilAnim(const u16 *const *frames, u8 count, u16 which, u16 tile)
+{
+    AppendTilesetAnimToBuffer(frames[which % count], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(tile)), 4 * TILE_SIZE_4BPP);
+}
+
+static void TilesetAnim_Sigilbound(u16 timer)
+{
+    if (timer % 16 == 0)
+        QueueSigilAnim(sSigilFlower, ARRAY_COUNT(sSigilFlower), timer / 16, SIGIL_FLOWER_TILE);
+    if (timer % 16 == 1)
+        QueueSigilAnim(sSigilWater, ARRAY_COUNT(sSigilWater), timer / 16, SIGIL_WATER_TILE);
+    if (timer % 8 == 2)
+        QueueSigilAnim(sSigilFlame, ARRAY_COUNT(sSigilFlame), timer / 8, SIGIL_FLAME_TILE);
+}
+
+void InitTilesetAnim_Sigilbound(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Sigilbound;
 }
 

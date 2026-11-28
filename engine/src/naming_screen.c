@@ -1,5 +1,6 @@
 #include "global.h"
 #include "naming_screen.h"
+#include "sigilbound.h"
 #include "malloc.h"
 #include "palette.h"
 #include "task.h"
@@ -1116,6 +1117,7 @@ static void CreateSprites(void)
     CreateBackOkSprites();
     CreateTextEntrySprites();
     CreateInputTargetIcon();
+    Sigilbound_SpawnMotes();
 }
 
 static void CreateCursorSprite(void)

@@ -9327,8 +9327,8 @@
     {
       "id": "LAYOUT_EARTH_STREET",
       "name": "EarthStreet_Layout",
-      "width": 16,
-      "height": 10,
+      "width": 20,
+      "height": 12,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
@@ -9366,8 +9366,8 @@
     {
       "id": "LAYOUT_THISTLEBROOK",
       "name": "Thistlebrook_Layout",
-      "width": 24,
-      "height": 16,
+      "width": 28,
+      "height": 20,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",

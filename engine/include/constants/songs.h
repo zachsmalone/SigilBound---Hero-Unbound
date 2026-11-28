@@ -546,6 +546,13 @@
 #define PH_NURSE_BLEND              607
 #define PH_NURSE_HELD               608
 #define PH_NURSE_SOLO               609
+#define MUS_SIGIL_TITLE             610
+#define MUS_SIGIL_HALL              611
+#define MUS_SIGIL_TOWN              612
+#define MUS_SIGIL_STREET            613
+#define SE_SIGIL_ORB                614
+#define SE_SIGIL_SAGE               615
+#define SE_SIGIL_ZERO               616
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

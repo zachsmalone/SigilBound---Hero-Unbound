@@ -506,7 +506,7 @@ const u16 gTilesetPalettes_PokemonFanClub[][16] =
     INCGFX_U16("data/tilesets/secondary/pokemon_fan_club/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_Unused1[] = INCGFX_U32("data/tilesets/secondary/unused_1/tiles.png", ".4bpp.fastSmol", "-num_tiles 128 -Wnum_tiles");
+const u32 gTilesetTiles_Unused1[] = INCGFX_U32("data/tilesets/secondary/unused_1/tiles.png", ".4bpp.fastSmol", "-num_tiles 256 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Unused1[][16] =
 {

@@ -31,7 +31,7 @@ EarthStreet_EventScript_Prologue::
 	msgbox EarthStreet_Text_P02, MSGBOX_DEFAULT
 	applymovement LOCALID_PLAYER, EarthStreet_Movement_WalkToCircle
 	waitmovement 0
-	setmetatile 8, 6, 0x210, FALSE
+	setmetatile 8, 6, 0x22A, FALSE
 	special DrawWholeMapView
 	playse SE_M_TELEPORT
 	waitse
@@ -121,19 +121,16 @@ SummoningHall_EventScript_Ceremony::
 	applymovement LOCALID_PLAYER, SummoningHall_Movement_ToOrb
 	waitmovement 0
 	setspeaker 0
-	playse SE_BALL_BOUNCE_1
+	callnative Sigilbound_OrbSpin
+	playse SE_SIGIL_ORB
 	msgbox SummoningHall_Text_P18, MSGBOX_DEFAULT
-	playse SE_BALL_BOUNCE_4
+	playse SE_SIGIL_ZERO
 	msgbox SummoningHall_Text_P19, MSGBOX_DEFAULT
 	turnobject LOCALID_SIGIL_ORB, DIR_NORTH
-	playse SE_BALL_BOUNCE_1
-	delay 12
-	playse SE_BALL_BOUNCE_2
-	delay 12
-	playse SE_BALL_BOUNCE_3
-	delay 12
+	playse SE_SIGIL_ORB
+	delay 20
 	callnative Sigilbound_OrbFlash
-	playse SE_DING_DONG
+	playse SE_SIGIL_ZERO
 	waitse
 	callnative Sigilbound_BeginSage
 	setspeaker SummoningHall_Name_Morvane

@@ -9,7 +9,9 @@ void Sigilbound_ApplyLook(struct ScriptContext *ctx);
 void Sigilbound_StartNaming(struct ScriptContext *ctx);
 void Sigilbound_RefreshAvatar(struct ScriptContext *ctx);
 void Sigilbound_OrbFlash(struct ScriptContext *ctx);
+void Sigilbound_OrbSpin(struct ScriptContext *ctx);
 void Sigilbound_BeginSage(struct ScriptContext *ctx);
 void Sigilbound_EndSage(struct ScriptContext *ctx);
+void Sigilbound_SpawnMotes(void);
 
 #endif

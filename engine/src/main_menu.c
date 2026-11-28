@@ -625,9 +625,24 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
     EnableInterrupts(1);
     SetVBlankCallback(VBlankCB_MainMenu);
     SetMainCallback2(CB2_MainMenu);
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON);
+    {
+        // A night field with a few gold specks behind NEW GAME.
+        static const u16 sSigilDot[16] __attribute__((aligned(4))) = {
+            0x0030, 0x0000, 0x0000, 0x0003,
+            0x0000, 0x0000, 0x3000, 0x0000,
+            0x0300, 0x0000, 0x0000, 0x0000,
+            0x0000, 0x0030, 0x0000, 0x0300,
+        };
+        u8 x, y;
+        u16 *map = (u16 *)BG_SCREEN_ADDR(7);
+        CpuCopy16(sSigilDot, (void *)(BG_CHAR_ADDR(0) + TILE_SIZE_4BPP), sizeof(sSigilDot));
+        for (y = 0; y < 20; y++)
+            for (x = 0; x < 30; x++)
+                map[y * 32 + x] = 1;
+    }
     ShowBg(0);
-    HideBg(1);
+    ShowBg(1);
     CreateTask(Task_MainMenuCheckSaveFile, 0);
 
     return 0;

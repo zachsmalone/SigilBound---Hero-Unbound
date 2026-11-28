@@ -21,7 +21,130 @@
 #include "task.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "decompress.h"
 #include "data/sigilbound_title.h"
+
+static const u32 sDigitGfx[] = INCGFX_U32("graphics/sigilbound/digits.png", ".4bpp");
+static const u16 sDigitPal[] = INCGFX_U16("graphics/sigilbound/digits.pal", ".gbapal");
+static const u32 sMoteGfx[] = INCGFX_U32("graphics/sigilbound/mote.png", ".4bpp");
+static const u16 sMotePal[] = INCGFX_U16("graphics/sigilbound/mote.pal", ".gbapal");
+
+#define TAG_SIGIL_DIGIT 0x5150
+#define TAG_SIGIL_MOTE  0x5151
+
+static void SpriteCB_Digit(struct Sprite *sprite)
+{
+    if (sprite->data[0]++ > 160)
+        DestroySprite(sprite);
+}
+
+static void SpriteCB_Mote(struct Sprite *sprite)
+{
+    sprite->y -= 1;
+    sprite->x2 = (sprite->data[0] & 8) ? 1 : -1;
+    if (sprite->data[0]++ > 90)
+        DestroySprite(sprite);
+}
+
+static const struct OamData sOam16 = {
+    .shape = SPRITE_SHAPE(16x16),
+    .size = SPRITE_SIZE(16x16),
+    .priority = 0,
+};
+
+static const struct OamData sOam8 = {
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .priority = 0,
+};
+
+static const struct SpriteFrameImage sDigitImages[] = {
+    {(u8 *)sDigitGfx + 0 * 128, 128},
+    {(u8 *)sDigitGfx + 1 * 128, 128},
+    {(u8 *)sDigitGfx + 2 * 128, 128},
+    {(u8 *)sDigitGfx + 3 * 128, 128},
+    {(u8 *)sDigitGfx + 4 * 128, 128},
+    {(u8 *)sDigitGfx + 5 * 128, 128},
+    {(u8 *)sDigitGfx + 6 * 128, 128},
+    {(u8 *)sDigitGfx + 7 * 128, 128},
+    {(u8 *)sDigitGfx + 8 * 128, 128},
+    {(u8 *)sDigitGfx + 9 * 128, 128},
+};
+
+static const union AnimCmd sDigitAnim[] = {
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_FRAME(9, 4),
+    ANIMCMD_FRAME(8, 4),
+    ANIMCMD_FRAME(7, 4),
+    ANIMCMD_FRAME(6, 4),
+    ANIMCMD_FRAME(5, 4),
+    ANIMCMD_FRAME(4, 4),
+    ANIMCMD_FRAME(3, 4),
+    ANIMCMD_FRAME(2, 4),
+    ANIMCMD_FRAME(1, 4),
+    ANIMCMD_FRAME(0, 60),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sDigitAnims[] = { sDigitAnim };
+
+static const struct SpriteTemplate sDigitTemplate = {
+    .tileTag = TAG_NONE,
+    .paletteTag = TAG_SIGIL_DIGIT,
+    .oam = &sOam16,
+    .anims = sDigitAnims,
+    .images = sDigitImages,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Digit,
+};
+
+static const struct SpriteFrameImage sMoteImage[] = {
+    {(u8 *)sMoteGfx, 32},
+};
+
+static const union AnimCmd sMoteAnim[] = {
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sMoteAnims[] = { sMoteAnim };
+
+static const struct SpriteTemplate sMoteTemplate = {
+    .tileTag = TAG_NONE,
+    .paletteTag = TAG_SIGIL_MOTE,
+    .oam = &sOam8,
+    .anims = sMoteAnims,
+    .images = sMoteImage,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_Mote,
+};
+
+static const struct SpritePalette sSigilPals[] = {
+    { sDigitPal, TAG_SIGIL_DIGIT },
+    { sMotePal, TAG_SIGIL_MOTE },
+    { NULL, 0 },
+};
+
+void Sigilbound_SpawnMotes(void)
+{
+    u8 i;
+    LoadSpritePalettes(sSigilPals);
+    for (i = 0; i < 8; i++)
+    {
+        u8 id = CreateSprite(&sMoteTemplate, 20 + i * 28, 140 - (i & 3) * 12, 0);
+        if (id < MAX_SPRITES)
+            gSprites[id].data[0] = i * 5;
+    }
+}
+
+void Sigilbound_OrbSpin(struct ScriptContext *ctx)
+{
+    u8 i;
+    LoadSpritePalettes(sSigilPals);
+    for (i = 0; i < 3; i++)
+        CreateSprite(&sDigitTemplate, 96 + i * 18, 36, 0);
+    PlaySE(SE_SIGIL_ORB);
+}
 
 static const u8 sNameHaru[] = _("Haru");
 static const u8 sNameMina[] = _("Mina");
@@ -54,9 +177,20 @@ void CB2_SigilboundTitle(void)
         DmaCopy16(3, sSigilboundTitlePal, PLTT, sizeof(sSigilboundTitlePal));
         DmaCopy16(3, sSigilboundTitleBmp, VRAM, sizeof(sSigilboundTitleBmp));
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_4 | DISPCNT_BG2_ON);
+        PlayBGM(MUS_SIGIL_TITLE);
         gMain.state++;
         break;
     case 1:
+        // Blink PRESS START (palette 14) and pulse the orb ring (palette 13).
+        if ((gMain.vblankCounter1 & 32) == 0)
+            ((u16 *)PLTT)[14] = RGB(29, 24, 8);
+        else
+            ((u16 *)PLTT)[14] = RGB(4, 3, 8);
+        {
+            u8 wave = gMain.vblankCounter1 & 31;
+            u8 lift = wave < 16 ? wave : 31 - wave;
+            ((u16 *)PLTT)[13] = RGB(8 + lift / 2, 16 + lift / 3, 28);
+        }
         if (JOY_NEW(A_BUTTON) || JOY_NEW(START_BUTTON))
             SetMainCallback2(CB2_InitMainMenu);
         break;
@@ -120,7 +254,8 @@ void Sigilbound_BeginSage(struct ScriptContext *ctx)
     SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(9, 7));
     gPlttBufferUnfaded[0] = RGB(28, 20, 4);
     gPlttBufferFaded[0] = RGB(28, 20, 4);
-    PlaySE(SE_M_DETECT);
+    PlaySE(SE_SIGIL_SAGE);
+    Sigilbound_SpawnMotes();
 }
 
 void Sigilbound_EndSage(struct ScriptContext *ctx)

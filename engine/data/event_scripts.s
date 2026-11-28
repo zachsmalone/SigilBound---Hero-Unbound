@@ -1741,3 +1741,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/sigilbound_prologue.inc"
 	.include "data/scripts/sigilbound_town.inc"
 	.include "data/scripts/sigilbound_route1.inc"
+	.include "data/scripts/sigilbound_signs.inc"

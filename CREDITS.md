@@ -105,8 +105,35 @@ Source: https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character
 - Porypal by Loxed, GPL 3.0. https://github.com/Loxed/porypal. Used to cluster the cast onto one 16-color GBA palette and remap the sprites. The tool is not shipped in the ROM. Running it does not put the game code under the GPL.
 - Sprite Fusion Pixel Snapper by Hugo Duprez, MIT. https://github.com/Hugo-Dz/spritefusion-pixel-snapper. Used to snap the downscaled frames onto a 1-pixel grid and a 16-color palette.
 - Pixel RPG Character Generator by Jacob22092, MIT. https://github.com/Jacob22092/Pixel-RPG-Character-Generator. The license allows a free game. It was not used for sprites: it draws single SVG poses, not a GBA walk cycle.
+- Poryscript by Marcus Huderle, MIT. https://github.com/huderlem/poryscript. Version 3.6.1 compiles `engine/data/scripts/sigilbound_signs.pory` (the Thistle Path sign and the north-exit sign) into `sigilbound_signs.inc`. The compiler is not shipped in the ROM.
+
+## Toolkit audit
+
+Each repo below was checked before any asset or tool output went into the game. Allowed licenses for shipped assets: CC0, CC-BY, CC-BY-SA, OGA-BY, MIT, zlib, OFL, or an explicit free-use grant. A tool whose own license is outside that list was not vendored. Running it locally does not put the ROM under that license, and it was only run when the output is our own data.
+
+Used:
+
+- rh-hideout/pokeemerald-expansion. Engine. The ROM is a build of this decomp. No extra assets were copied out of it for the fantasy art.
+- grunt-lucas/porytiles, MIT. Tileset compiler. Not run this pass. The town, hall, and path metatiles are already packed from the CC0 and CC-BY sheets in `tools/licensed_art.py`. Recompiling those working maps through a new tileset project would have replaced a known-good layout. New tilesets should go through porytiles instead of another hand-packed metatile pass.
+- huderlem/poryscript, MIT. Used, as listed under Tools.
+- ipatix/midi2agb, MIT. Not swapped in. The published release is a Windows build, and this machine is Linux. The songs already convert with the mid2agb that pokeemerald-expansion vendors. The MIDI files and the GBA songs are original.
+- Loxed/porypal, GPL 3.0. Used as a local palette tool. Not vendored. See Tools.
+- Hugo-Dz/spritefusion-pixel-snapper, MIT. Used as a local snap tool. Not vendored. See Tools.
+- laqieer/gba-free-fonts. The repo's own code is zlib. The fonts have separate licenses. None were installed. The pixel faces (Unscii, and Unifont's GPL grant) are GPL, which is outside the asset allow-list. Unifont is also OFL, but it is a full Unicode bitmap face, not a fantasy dialogue font, and swapping the engine's English font for it would change every text box. The OFL faces that are clearly allowed (Source Han Sans, Serif, Mono) are CJK text faces and do not fit an 8-pixel English box. WenQuanYi is GPL or Apache 2.0, and Apache is outside the allow-list.
+- Liberated Pixel Cup character generator. Used. Per-layer licenses are CC-BY-SA, OGA-BY, and GPL, listed above. The shipped sprites are the downscaled derivatives.
+- Jacob22092/Pixel-RPG-Character-Generator, MIT. License is fine. Skipped for style: single SVG poses, no walk cycle.
+
+Skipped, and why:
+
+- huderlem/porymap, LGPL-3.0. LGPL is not on the asset allow-list, so the editor was not vendored and not run. The maps are already in the JSON layout porymap reads (`data/maps/*/map.json`).
+- huderlem/poryaaaa, MIT (the GitHub license API said "Other"; the LICENSE file in the repo is MIT). It is a desktop m4a synth and CLAP plugin for composing against voicegroups. It does not change ROM data. It was not run. The songs already play through the vendored mid2agb path.
+- eagredev/TORCH. No LICENSE file. The README says the source is not open source, redistribution is not allowed, and an MIT license is only planned. Skipped.
+- CompuMaxx/gba-background-studio, GPL-3.0. GPL is outside the asset allow-list, so the tool was not vendored and not run. The title screen is still the original night collage from the CC0 town tiles and the CC-BY hall tiles. The bag, party, summary, save, and naming screens still use the engine frames, recolored navy and gold.
+- SpriteCook/spritecook-free-game-assets, CC0 1.0. License is fine. Skipped for style. The pack is AI-made isometric buildings, chunky characters, and icons. None of it is 16x16 top-down GBA tiles, and dropping it in would break the one palette the towns already share.
+- GDQuest/game-sprites, CC0 (stated in the README; the GitHub license API returned nothing). License is fine. Skipped for style. The character files are flat prototype blobs, not a fantasy walk cycle.
 
 ## Not used
 
 - Zelda-like tiles by ArMM1998 (CC0) were skipped. Commenters on OpenGameArt say the trees are very close to The Minish Cap, so they were treated as a possible Nintendo derivative.
 - Community Pokémon tileset packs were not used.
+- Butano was not used. The ROM stays on pokeemerald-expansion.

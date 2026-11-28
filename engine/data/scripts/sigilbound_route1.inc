@@ -55,17 +55,6 @@ ThistlePath_EventScript_LyraWon::
 	release
 	end
 
-ThistlePath_EventScript_North::
-	lockall
-	setspeaker 0
-	msgbox ThistlePath_Text_North, MSGBOX_SIGN
-	releaseall
-	end
-
-ThistlePath_EventScript_Sign::
-	msgbox ThistlePath_Text_Sign, MSGBOX_SIGN
-	end
-
 ThistlePath_Text_R01::
 	.string "My Burrowbun keeps running\n"
 	.string "off the farm. Maybe a fight$"
@@ -99,11 +88,3 @@ ThistlePath_Text_R11::
 
 ThistlePath_Text_R12::
 	.string "this.$"
-
-ThistlePath_Text_North::
-	.string "Mossmere is north of here.\n"
-	.string "That town is not built yet.$"
-
-ThistlePath_Text_Sign::
-	.string "Thistle Path. Mossmere to\n"
-	.string "the north. Watch the holes.$"

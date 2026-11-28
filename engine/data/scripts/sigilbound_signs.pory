@@ -1,0 +1,15 @@
+// Route signs, compiled with poryscript 3.6.1 (MIT).
+// Regenerate:
+//   poryscript -lm=false -i sigilbound_signs.pory -o sigilbound_signs.inc
+
+script ThistlePath_EventScript_North {
+    lockall
+    msgbox("Mossmere is north of here.\nThat town is not built yet.", MSGBOX_SIGN)
+    releaseall
+    end
+}
+
+script ThistlePath_EventScript_Sign {
+    msgbox("Thistle Path. Mossmere to\nthe north. Watch the holes.", MSGBOX_SIGN)
+    end
+}

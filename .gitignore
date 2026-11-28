@@ -6,3 +6,6 @@
 
 __pycache__/
 *.pyc
+
+assets/licensed/lpc/*_snap.png
+assets/licensed/lpc/montage.png

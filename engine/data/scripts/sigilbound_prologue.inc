@@ -31,7 +31,7 @@ EarthStreet_EventScript_Prologue::
 	msgbox EarthStreet_Text_P02, MSGBOX_DEFAULT
 	applymovement LOCALID_PLAYER, EarthStreet_Movement_WalkToCircle
 	waitmovement 0
-	setmetatile 8, 6, 0x22A, FALSE
+	setmetatile 8, 6, 0x246, FALSE
 	special DrawWholeMapView
 	playse SE_M_TELEPORT
 	waitse
@@ -494,7 +494,10 @@ Thistlebrook_Text_Grant::
 
 Thistlebrook_Text_Sign::
 	.string "Thistlebrook. Population:\n"
-	.string "enough.$"
+	.string "enough.\p"
+	.string "Tiles by surt, DragonDePlatino,\n"
+	.string "and DawnBringer. People by the\n"
+	.string "Liberated Pixel Cup.$"
 
 Thistlebrook_Text_T01::
 	.string "Easy, exile. Let me see\n"

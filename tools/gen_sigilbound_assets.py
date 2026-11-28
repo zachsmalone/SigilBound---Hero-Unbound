@@ -1089,6 +1089,8 @@ def main():
     rs_pixels.recolor_menu(ENGINE)
     import dense_art
     dense_art.build(ENGINE, ROOT)
+    import licensed_art
+    licensed_art.build()
     # preview sheet for a quick visual check
     preview = Image.open(ENGINE / "graphics/object_events/pics/people/brendan/walking.png")
     preview.save(ROOT / "docs/screenshots/preview_haru.png")

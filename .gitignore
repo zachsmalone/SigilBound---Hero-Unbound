@@ -1,0 +1,11 @@
+
+# Emulator saves
+*.sav
+*.sa1
+*.ss0
+
+__pycache__/
+*.pyc
+
+assets/licensed/lpc/*_snap.png
+assets/licensed/lpc/montage.png

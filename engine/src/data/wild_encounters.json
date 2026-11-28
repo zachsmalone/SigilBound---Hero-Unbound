@@ -37337,6 +37337,27 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_THISTLE_PATH",
+          "base_label": "gThistlePath",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              { "min_level": 2, "max_level": 4, "species": "SPECIES_BURROWBUN" },
+              { "min_level": 2, "max_level": 4, "species": "SPECIES_CHIRPWING" },
+              { "min_level": 2, "max_level": 4, "species": "SPECIES_SLIMELING" },
+              { "min_level": 2, "max_level": 4, "species": "SPECIES_BURROWBUN" },
+              { "min_level": 2, "max_level": 4, "species": "SPECIES_CHIRPWING" },
+              { "min_level": 3, "max_level": 4, "species": "SPECIES_SLIMELING" },
+              { "min_level": 2, "max_level": 3, "species": "SPECIES_BURROWBUN" },
+              { "min_level": 2, "max_level": 3, "species": "SPECIES_CHIRPWING" },
+              { "min_level": 3, "max_level": 4, "species": "SPECIES_PIXLING" },
+              { "min_level": 2, "max_level": 4, "species": "SPECIES_FERNFAWN" },
+              { "min_level": 2, "max_level": 4, "species": "SPECIES_ASHPUP" },
+              { "min_level": 3, "max_level": 4, "species": "SPECIES_LUMIFLY" }
+            ]
+          }
         }
       ]
     }

@@ -9388,6 +9388,19 @@
       "border_filepath": "data/layouts/GuildHall/border.bin",
       "blockdata_filepath": "data/layouts/GuildHall/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_THISTLE_PATH",
+      "name": "ThistlePath_Layout",
+      "width": 22,
+      "height": 34,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Unused1",
+      "border_filepath": "data/layouts/ThistlePath/border.bin",
+      "blockdata_filepath": "data/layouts/ThistlePath/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

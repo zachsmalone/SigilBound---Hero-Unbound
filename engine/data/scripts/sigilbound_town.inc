@@ -351,8 +351,9 @@ Thistlebrook_EventScript_GateEmpty::
 	end
 
 Thistlebrook_EventScript_GateOpen::
-	setspeaker 0
-	msgbox Thistlebrook_Text_GateOpen, MSGBOX_DEFAULT
+	setvar VAR_SIGIL_PROLOGUE, 6
+	warpsilent MAP_THISTLE_PATH, 10, 28
+	waitstate
 	releaseall
 	end
 

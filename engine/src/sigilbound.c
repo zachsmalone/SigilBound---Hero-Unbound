@@ -153,19 +153,20 @@ void Sigilbound_GiveStarter(struct ScriptContext *ctx)
     switch (gSpecialVar_Result)
     {
     case 1:
-        species = SPECIES_MUDKIP;
+        species = SPECIES_TIDEPUP;
         nick = sNickTidepup;
         break;
     case 2:
-        species = SPECIES_TREECKO;
+        species = SPECIES_SEEDRAKE;
         nick = sNickSeedrake;
         break;
     default:
-        species = SPECIES_TORCHIC;
+        species = SPECIES_EMBERKIT;
         nick = sNickEmberkit;
         break;
     }
     ScriptGiveMon(species, 5, ITEM_NONE);
+    VarSet(VAR_SIGIL_STARTER, gSpecialVar_Result);
     slot = CalculatePlayerPartyCount();
     if (slot == 0)
         return;

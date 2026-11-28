@@ -49,6 +49,20 @@ def blank():
     return Image.new("RGBA", (16, 16), (0, 0, 0, 0))
 
 
+def fill(color):
+    return Image.new("RGBA", (16, 16), color + (255,))
+
+
+def slab(base, joint):
+    """A stone slab. One joint on the bottom and right, not a repeating fan."""
+    img = fill(base)
+    px = img.load()
+    for i in range(16):
+        px[i, 15] = joint + (255,)
+        px[15, i] = joint + (255,)
+    return img
+
+
 def colors_of(tile):
     return [p[:3] for p in tile.getdata() if p[3] > 200]
 
@@ -259,42 +273,63 @@ class Catalog:
 
 
 def build_hall():
-    floor = sheet_rgba(DAWN / "Floor.png")
-    wall = sheet_rgba(DAWN / "Wall.png")
-    decor = sheet_rgba(DAWN / "Decor0.png")
-    marble_a = cut(floor, 14, 15)
-    marble_b = cut(floor, 17, 15)
-    marble_c = cut(floor, 14, 18)
-    wood = cut(floor, 0, 27)
-    wood_b = cut(floor, 2, 27)
-    rug = cut(decor, 0, 14)
-    rug_edge = cut(decor, 1, 14)
-    brick = cut(wall, 0, 6)
-    stone = cut(wall, 1, 6)
-    glow = lightest(marble_a)
-    cloth = darkest(rug)
-    # Rug reds are the cloth; a lighter rug pixel is the gold trim.
-    gold = lightest(rug)
-    pole = darkest(brick)
+    # Colors are the solid DawnBringer swatches on DawnLike's floor sheet (CC-BY 4.0).
+    # The scalloped floor tile from that sheet reads as a fan of triangles, so the
+    # slabs below are assembled from the swatches instead of that one tile.
+    pale = (223, 239, 215)
+    tan = (211, 170, 154)
+    grey = (117, 113, 97)
+    dark = (20, 12, 28)
+    blue = (48, 52, 109)
+    light_blue = (89, 125, 207)
+    red = (211, 69, 73)
+    gold = (219, 215, 93)
+    brown = (134, 77, 48)
+    maroon = (69, 36, 52)
+    marble_a = slab(pale, tan)
+    marble_b = slab(tan, grey)
+    marble_c = slab(pale, grey)
+    px = marble_c.load()
+    px[4, 4] = tan + (255,)
+    px[5, 4] = tan + (255,)
+    wood = fill(brown)
+    wpx = wood.load()
+    for y in (4, 9, 14):
+        for x in range(16):
+            wpx[x, y] = maroon + (255,)
+    wood_b = wood.copy()
+    carpet = fill(red)
+    cpx = carpet.load()
+    for y in range(16):
+        for x in (0, 1, 14, 15):
+            cpx[x, y] = gold + (255,)
+    wall = fill(blue)
+    wal = wall.load()
+    for y in range(16):
+        wal[0, y] = light_blue + (255,)
+        wal[1, y] = light_blue + (255,)
+        wal[14, y] = dark + (255,)
+        wal[15, y] = dark + (255,)
+    glow = pale
     cat = Catalog()
     cat.add("marble_a", bottom=marble_a)
     cat.add("marble_b", bottom=marble_b)
     cat.add("marble_c", bottom=marble_c)
     cat.add("wood", bottom=wood)
     cat.add("wood_b", bottom=wood_b)
-    cat.add("carpet", bottom=rug)
-    cat.add("carpet_edge", bottom=rug_edge)
-    cat.add("wall", bottom=brick)
-    cat.add("wall_b", bottom=stone)
-    cat.add("wall_shadow", bottom=shadow_top(brick))
-    cat.add("window", bottom=window_from(brick, glow))
-    cat.add("window_b", bottom=window_from(stone, glow))
-    cat.add("banner", bottom=brick, top=banner(cloth, gold, pole))
-    cat.add("banner_b", bottom=stone, top=banner(cloth, gold, pole))
-    cat.add("pillar", bottom=marble_a, middle=pillar_from(brick))
-    cat.add("pillar_b", bottom=marble_b, middle=pillar_from(stone))
-    cat.add("torch", bottom=marble_a, top=cut(decor, 6, 8))
-    cat.add("door", bottom=cut(decor, 0, 9))
+    cat.add("carpet", bottom=carpet)
+    cat.add("carpet_edge", bottom=carpet)
+    cat.add("wall", bottom=wall)
+    cat.add("wall_b", bottom=wall)
+    cat.add("wall_shadow", bottom=shadow_top(wall))
+    cat.add("window", bottom=window_from(wall, glow))
+    cat.add("window_b", bottom=window_from(wall, gold))
+    cat.add("banner", bottom=wall, top=banner(red, gold, dark))
+    cat.add("banner_b", bottom=wall, top=banner(red, gold, dark))
+    cat.add("pillar", bottom=marble_a, middle=pillar_from(wall))
+    cat.add("pillar_b", bottom=marble_b, middle=pillar_from(wall))
+    cat.add("torch", bottom=marble_a, top=banner(gold, red, dark))
+    cat.add("door", bottom=fill(maroon))
     return cat
 
 
@@ -312,7 +347,13 @@ def build_town():
         return cut(surt, idx % 10, idx // 10)
 
     grass, grass2 = s(10), s(11)
-    path = s(6)
+    # surt's stone tile reads as a brick wall when it is the road. Dirt is
+    # painted from the same CC0 palette.
+    path = fill((166, 138, 125))
+    pp = path.load()
+    for x, y in ((2, 3), (7, 6), (11, 2), (13, 9), (5, 12), (9, 14)):
+        pp[x, y] = (108, 66, 87, 255)
+        pp[x + 1, y] = (192, 118, 53, 255)
     tree, pine, bush = s(17), s(16), s(18)
     black = (0, 0, 0)
     tree_top, pine_top, bush_top = key_color(tree, black), key_color(pine, black), key_color(bush, black)
@@ -395,11 +436,28 @@ def force_secondary_palettes(path):
     Path(path).write_bytes(data)
 
 
+def flatten_tile_indices(tiles_png):
+    """Porytiles writes an 8-bit indexed sheet whose low nibble is the real
+    GBA index. gbagfx keeps that nibble only when the png itself is 16 colors."""
+    im = Image.open(tiles_png)
+    if im.mode != "P":
+        return
+    px = im.load()
+    out = Image.new("P", im.size)
+    out.putpalette([c for i in range(16) for c in (i * 16, i * 16, i * 16)])
+    dst = out.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            dst[x, y] = px[x, y] & 0x0F
+    out.save(tiles_png)
+
+
 def emit_engine_files(folder):
     """Turn porytiles' png/pal output into the lz and gbapal files the headers include."""
     gbagfx = ENGINE / "tools/gbagfx/gbagfx"
     bin_dir = folder / "porytiles_bin"
     tiles_png = bin_dir / "tiles.png"
+    flatten_tile_indices(tiles_png)
     tiles_4 = bin_dir / "tiles.4bpp"
     subprocess.run([str(gbagfx), str(tiles_png), str(tiles_4)], check=True)
     subprocess.run([str(gbagfx), str(tiles_4), str(bin_dir / "tiles.4bpp.lz")], check=True)
@@ -459,12 +517,24 @@ def paint_hall(cat):
     for x in range(w):
         rows[0][x] = window if x in (4, 8, 13, 17) else (wall if x % 2 == 0 else wall_b)
         rows[h - 1][x] = wall if x % 2 else wall_b
+    # The player arrives at (18, 6), so the east wall is what fills the right
+    # of that view. Put windows and a banner on it.
+    for y in (3, 6, 9):
+        rows[y][w - 1] = window
+    rows[5][w - 1] = banner
+    rows[4][15] = pillar
+    rows[8][15] = pillar
     # Throne dais and the carpet runner.
     for x in range(8, 14):
         rows[1][x] = wood
     for y in range(2, 13):
         rows[y][10] = carpet
         rows[y][11] = carpet
+        rows[y][12] = carpet
+    # The arrival tile is (18, 6). A runner this far east is inside that view.
+    for y in range(4, 8):
+        for x in (14, 15, 16):
+            rows[y][x] = carpet
     # Banners on the side walls, pillars inset so the aisle stays open.
     for x in (2, 5, 16, 19):
         rows[2][x] = banner
@@ -474,7 +544,7 @@ def paint_hall(cat):
         rows[y][x] = torch
     # The script walks (18,6) up, then left along y=5 to x=10, then up to (10,3).
     for x, y in [(18, 6), (18, 5)] + [(x, 5) for x in range(10, 19)] + [(10, 4), (10, 3), (10, 2)]:
-        rows[y][x] = carpet if x in (10, 11) else floor
+        rows[y][x] = carpet if x in (10, 11, 12, 14, 15, 16) else floor
     return rows, wall
 
 
@@ -512,6 +582,8 @@ def paint_town(cat):
     house(2, 3)
     house(18, 3)
     house(16, 15)
+    # A cottage whose roof sits in the arrival view. The player lands at (12, 13).
+    house(4, 9)
 
     # A two-tile dirt road. Edges pick up grass so it is not a hard stripe.
     road = {(x, y) for y in range(8, 16) for x in (11, 12)}
@@ -534,8 +606,19 @@ def paint_town(cat):
             name = "path_e"
         rows[y][x] = C(name, False)
 
-    for x, y in ((5, 8), (6, 8), (7, 9), (19, 10), (20, 10), (21, 11), (9, 16), (10, 16)):
+    for x, y in (
+        (5, 8), (6, 8), (19, 10), (20, 10), (21, 11), (9, 16), (10, 16),
+        (9, 12), (14, 12), (15, 12), (13, 15), (8, 15),
+    ):
+        if rows[y][x] not in (grass, grass2):
+            continue
         rows[y][x] = C("flowers" if (x + y) % 2 == 0 else "flowers_b", False)
+    # A pond in the upper right of the arrival view, and a fence just south of the road.
+    for y in (10, 11):
+        for x in (16, 17):
+            rows[y][x] = C("water", True)
+    for x in (6, 7, 8, 9):
+        rows[15][x] = C("fence", True)
     # Fenced garden in the south-west, with a gate on the road side.
     for x in range(3, 9):
         rows[16][x] = C("fence", True)

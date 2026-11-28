@@ -3039,7 +3039,7 @@ const u32 gTilesetTiles_General_Frlg[] = INCGFX_U32("data/tilesets/primary/gener
 
 #endif // IS_FRLG
 
-const u32 gTilesetTiles_PorytilesManaged_SigilHall[] = INCGFX_U32("data/tilesets/secondary/sigil_hall/porytiles_bin/tiles.png", ".4bpp.fastSmol", "-num_tiles 64 -Wnum_tiles");
+const u32 gTilesetTiles_PorytilesManaged_SigilHall[] = INCGFX_U32("data/tilesets/secondary/sigil_hall/porytiles_bin/tiles.png", ".4bpp.fastSmol", "-num_tiles 32 -Wnum_tiles");
 
 const u16 gTilesetPalettes_PorytilesManaged_SigilHall[][16] =
 {

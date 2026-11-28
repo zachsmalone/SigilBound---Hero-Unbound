@@ -151,6 +151,36 @@ int main(int argc, char **argv) {
     gCore->setKeys(gCore, 0);
     snprintf(path, sizeof path, "%s/town_move.ppm", dir);
     shot(path);
+    /* Leave the guild and walk the plaza: south to the road, west to the cottage, east to the pond. */
+    for (int i = 0; i < 24; i++)
+        tap(GBA_KEY_A, 6, 70);
+    gCore->setKeys(gCore, 1u << GBA_KEY_DOWN);
+    for (int i = 0; i < 140; i++) {
+        gCore->runFrame(gCore);
+        gFrame++;
+    }
+    gCore->setKeys(gCore, 0);
+    run(8);
+    snprintf(path, sizeof path, "%s/town_south.ppm", dir);
+    shot(path);
+    gCore->setKeys(gCore, 1u << GBA_KEY_LEFT);
+    for (int i = 0; i < 70; i++) {
+        gCore->runFrame(gCore);
+        gFrame++;
+    }
+    gCore->setKeys(gCore, 0);
+    run(8);
+    snprintf(path, sizeof path, "%s/town_west.ppm", dir);
+    shot(path);
+    gCore->setKeys(gCore, 1u << GBA_KEY_RIGHT);
+    for (int i = 0; i < 120; i++) {
+        gCore->runFrame(gCore);
+        gFrame++;
+    }
+    gCore->setKeys(gCore, 0);
+    run(8);
+    snprintf(path, sizeof path, "%s/town_east.ppm", dir);
+    shot(path);
     printf("done frame %d\n", gFrame);
     return 0;
 }

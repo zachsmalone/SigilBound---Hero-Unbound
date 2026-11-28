@@ -8,7 +8,7 @@ The downscaled character sprites are derivatives of Liberated Pixel Cup layers. 
 
 - Town, trees, roofs, and the rainy street. Author: surt (Carl Olsson). License: CC0. https://opengameart.org/content/town-tiles
 - Hall floors, walls, rugs, and torches. Authors: DragonDePlatino and DawnBringer. License: CC-BY 4.0. Credit DawnBringer for the palette, as the author requires. https://opengameart.org/content/dawnlike-16x16-universal-rogue-like-tileset-v181
-- The throne hall (`gTileset_SigilHall`) and Thistlebrook (`gTileset_SigilTown`) were compiled with porytiles from those two sheets. The hall layers are marble, a carpet runner, shaded pillars, banners, and lit windows. The town layers are grass, dirt-path edges, flowers, fences, mixed trees, cliff edges, and roof tiles with the grass showing through the eave.
+- The throne hall (`gTileset_SigilHall`) and Thistlebrook (`gTileset_SigilTown`) were compiled with porytiles. The hall slabs, carpet, and wall blocks are arranged from DawnLike's solid DawnBringer swatches. The scalloped floor tile in that sheet reads as a fan of triangles, so it is not used. The town road is dirt mixed from surt's CC0 palette, because surt's stone tile reads as a brick wall when it is used as a path.
 
 ## Character layers
 

@@ -1,0 +1,13 @@
+#ifndef GUARD_SIGILBOUND_H
+#define GUARD_SIGILBOUND_H
+
+struct ScriptContext;
+
+void CB2_SigilboundBoot(void);
+void CB2_SigilboundTitle(void);
+void Sigilbound_ApplyLook(struct ScriptContext *ctx);
+void Sigilbound_StartNaming(struct ScriptContext *ctx);
+void Sigilbound_DimHall(struct ScriptContext *ctx);
+void Sigilbound_UndimHall(struct ScriptContext *ctx);
+
+#endif

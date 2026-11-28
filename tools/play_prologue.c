@@ -136,6 +136,13 @@ int main(int argc, char **argv) {
     run(180);
     snprintf(path, sizeof path, "%s/town_final.ppm", dir);
     shot(path);
+    for (int i = 0; i < 16; i++) {
+        tap(GBA_KEY_A, 4, 30);
+        if (i == 4 || i == 8 || i == 12 || i == 15) {
+            snprintf(path, sizeof path, "%s/erin_%02d.ppm", dir, i);
+            shot(path);
+        }
+    }
     gCore->setKeys(gCore, 1u << GBA_KEY_UP);
     for (int i = 0; i < 48; i++) {
         gCore->runFrame(gCore);

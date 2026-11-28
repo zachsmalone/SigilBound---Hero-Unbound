@@ -99,6 +99,9 @@
 #define VAR_POKELOT_PRIZE_PLACE                          0x404D
 #define VAR_UNUSED_0x404E                                0x404E // Unused Var
 #define VAR_SIGIL_PROLOGUE                               VAR_UNUSED_0x404E
+#define VAR_SIGIL_STARTER                                VAR_DEWFORD_TOWN_STATE
+#define VAR_MAMMOTH_ITEMS                                VAR_VERDANTURF_TOWN_STATE
+#define VAR_PESTER                                       VAR_PACIFIDLOG_TOWN_STATE
 #define VAR_LOTAD_SIZE_RECORD                            0x404F
 #define VAR_LITTLEROOT_TOWN_STATE                        0x4050
 #define VAR_OLDALE_TOWN_STATE                            0x4051

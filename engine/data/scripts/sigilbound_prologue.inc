@@ -453,6 +453,16 @@ Thistlebrook_EventScript_Arrive::
 	setflag FLAG_PROLOGUE_DONE
 	setflag FLAG_GOT_EXILES_WRIT
 	setflag FLAG_ARRIVED_TOWN
+	setflag FLAG_MET_HOLLIS
+	setspeaker Thistlebrook_Name_Hollis
+	msgbox Thistlebrook_Text_T01, MSGBOX_DEFAULT
+	msgbox Thistlebrook_Text_T02, MSGBOX_DEFAULT
+	msgbox Thistlebrook_Text_T03, MSGBOX_DEFAULT
+	msgbox Thistlebrook_Text_T04, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_SIGIL_PROLOGUE, 5
+	warpsilent MAP_GUILD_HALL, 10, 8
+	waitstate
 	releaseall
 	end
 
@@ -467,17 +477,20 @@ Thistlebrook_EventScript_Hollis::
 	lock
 	faceplayer
 	setspeaker Thistlebrook_Name_Hollis
-	goto_if_set FLAG_MET_HOLLIS, Thistlebrook_EventScript_HollisRepeat
-	setflag FLAG_MET_HOLLIS
-	msgbox Thistlebrook_Text_T01, MSGBOX_DEFAULT
-	msgbox Thistlebrook_Text_T02, MSGBOX_DEFAULT
-	msgbox Thistlebrook_Text_T03, MSGBOX_DEFAULT
+	goto_if_unset FLAG_GOT_COTTAGE_KEY, Thistlebrook_EventScript_HollisWait
+	goto_if_unset FLAG_STARTER_CHOSEN, Thistlebrook_EventScript_Starter
+	goto_if_unset FLAG_FIRST_READING, Thistlebrook_EventScript_SeeErin
+	msgbox Thistlebrook_Text_HollisRoad, MSGBOX_DEFAULT
+	release
+	end
+
+Thistlebrook_EventScript_HollisWait::
 	msgbox Thistlebrook_Text_T04, MSGBOX_DEFAULT
 	release
 	end
 
-Thistlebrook_EventScript_HollisRepeat::
-	msgbox Thistlebrook_Text_HollisAgain, MSGBOX_DEFAULT
+Thistlebrook_EventScript_SeeErin::
+	msgbox Thistlebrook_Text_HollisErin, MSGBOX_DEFAULT
 	release
 	end
 

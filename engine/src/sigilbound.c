@@ -21,6 +21,9 @@
 #include "task.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "constants/species.h"
+#include "pokemon.h"
+#include "script_pokemon_util.h"
 #include "decompress.h"
 #include "data/sigilbound_title.h"
 
@@ -135,6 +138,38 @@ void Sigilbound_SpawnMotes(void)
         if (id < MAX_SPRITES)
             gSprites[id].data[0] = i * 5;
     }
+}
+
+static const u8 sNickEmberkit[] = _("Emberkit");
+static const u8 sNickTidepup[] = _("Tidepup");
+static const u8 sNickSeedrake[] = _("Seedrake");
+
+void Sigilbound_GiveStarter(struct ScriptContext *ctx)
+{
+    enum Species species;
+    const u8 *nick;
+    u8 slot;
+
+    switch (gSpecialVar_Result)
+    {
+    case 1:
+        species = SPECIES_MUDKIP;
+        nick = sNickTidepup;
+        break;
+    case 2:
+        species = SPECIES_TREECKO;
+        nick = sNickSeedrake;
+        break;
+    default:
+        species = SPECIES_TORCHIC;
+        nick = sNickEmberkit;
+        break;
+    }
+    ScriptGiveMon(species, 5, ITEM_NONE);
+    slot = CalculatePlayerPartyCount();
+    if (slot == 0)
+        return;
+    SetMonData(&gPlayerParty[slot - 1], MON_DATA_NICKNAME, nick);
 }
 
 void Sigilbound_OrbSpin(struct ScriptContext *ctx)

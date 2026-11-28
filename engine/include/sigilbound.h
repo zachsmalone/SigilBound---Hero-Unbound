@@ -13,5 +13,6 @@ void Sigilbound_OrbSpin(struct ScriptContext *ctx);
 void Sigilbound_BeginSage(struct ScriptContext *ctx);
 void Sigilbound_EndSage(struct ScriptContext *ctx);
 void Sigilbound_SpawnMotes(void);
+void Sigilbound_GiveStarter(struct ScriptContext *ctx);
 
 #endif

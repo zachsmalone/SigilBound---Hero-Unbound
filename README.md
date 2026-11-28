@@ -14,7 +14,7 @@ Needs `gcc-arm-none-eabi`, `libnewlib-arm-none-eabi`, `libpng`, and Python 3. On
 sudo apt install build-essential gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
 ```
 
-The ROM is written to `release/sigilbound-prologue.gba`. A manual GitHub Actions workflow (`.github/workflows/build-prologue.yml`) rebuilds it on demand so routine pushes do not spend CI minutes.
+The ROM is written to `release/sigilbound-prologue.gba`. It is 16 MiB. The linker reports 15,591,880 bytes used. Generations 4–9, Megas, Gigantamax, Terastal forms, fusions, and regional forms are left out of this prologue build. Generations 1–3 stay, because the engine still references them. A manual GitHub Actions workflow (`.github/workflows/build-prologue.yml`) rebuilds the ROM on demand so routine pushes do not spend CI minutes.
 
 Regenerate the placeholder sprites, tiles, and map bins with:
 
@@ -34,24 +34,10 @@ The clock is the in-game timer (`OW_USE_FAKE_RTC`). The cartridge real-time cloc
 
 Title, New Game, a rainy walk, Haru or Mina (either name can be edited, 7 letters), the Summoning Hall, the orb reading 000, the Great Sage, the king's exile, Mira's roll, Corporal Hask's cart, and a walkable Thistlebrook plaza. Control is handed to the player there. Talk to Warden Hollis and read the well sign. Save from the Start menu.
 
-## Stand-in music
+## What is original
 
-| Moment | Track |
-| --- | --- |
-| Earth street | Petalburg Woods |
-| Summoning Hall and title mood | Hall of Fame, then silence and the stock door chime for the Sage |
-| Exile cart | Route 101 |
-| Thistlebrook | Littleroot Town |
+The hall, the night street, and Thistlebrook are original tiles: marble with grout, a red-and-gold carpet, pillars, banners, braziers, a throne, wet cobbles, and cottages. The cast, the orb, and the title picture are original sprites. Naming is before the walk, so Haru and Mina are on screen from the first step. The text-frame colors are navy and gold instead of the green engine frame, and the Start menu background is night blue. The 000 moment flashes the screen gold. The Sage fades the hall music with a real stop (`FadeOutBGM`, not a pause) and tints the picture gold, so the warp afterward is not stuck.
 
-No original music is in this build. Sound effects for the circle, the spinning digits, and the Sage's chime are stock engine effects.
+## What is still a stand-in
 
-## Stand-in graphics
-
-Original placeholder sheets replace the player, the hall cast, Hollis, the orb, and the prologue tileset (`unused_1`, repurposed). These engine graphics are still the ones you would see if a later system used them, and they were not redrawn:
-
-- Bike, surf, fish, and field-move player frames
-- Every tileset other than the prologue set, including the primary `general` tileset (it is loaded, but the prologue maps only draw the new secondary tiles)
-- Battle sprites, bags, and the naming-screen keyboard
-- The Start-menu window frame
-
-The king is the only overworld sprite with the shadow disabled.
+The music is still the engine's: Petalburg Woods, Hall of Fame, Route 101, and Littleroot. A new score was not added. Menu clicks, text blips, the rain loop, puddle steps, doors, and warps are the engine's sounds, which are already the Ruby/Sapphire set. The bag, party, summary, options, and save screens keep that game's layout and pick up the new frame colors. The naming keyboard is still the engine screen on a darker field, not an animated gold-mote scene. Bike, surf, and battle sprites are unchanged because this prologue does not show them.

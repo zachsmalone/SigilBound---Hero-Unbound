@@ -15,6 +15,12 @@
 #include "event_data.h"
 #include "script.h"
 #include "main_menu.h"
+#include "field_player_avatar.h"
+#include "event_object_movement.h"
+#include "sprite.h"
+#include "task.h"
+#include "constants/rgb.h"
+#include "constants/songs.h"
 #include "data/sigilbound_title.h"
 
 static const u8 sNameHaru[] = _("Haru");
@@ -76,8 +82,51 @@ void Sigilbound_DimHall(struct ScriptContext *ctx)
     SetGpuReg(REG_OFFSET_BLDY, 10);
 }
 
-void Sigilbound_UndimHall(struct ScriptContext *ctx)
+void Sigilbound_RefreshAvatar(struct ScriptContext *ctx)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    gPlayerAvatar.gender = gSaveBlock2Ptr->playerGender;
+    ObjectEventSetGraphicsId(player, GetPlayerAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, gSaveBlock2Ptr->playerGender));
+}
+
+static void Task_OrbFlash(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+    if (gTasks[taskId].data[0] == 0)
+    {
+        BeginNormalPaletteFade(PALETTES_BG | PALETTES_OBJECTS, 2, 8, 0, RGB(31, 26, 8));
+        gTasks[taskId].data[0] = 1;
+    }
+    else
+    {
+        DestroyTask(taskId);
+    }
+}
+
+void Sigilbound_OrbFlash(struct ScriptContext *ctx)
+{
+    BeginNormalPaletteFade(PALETTES_BG | PALETTES_OBJECTS, 1, 0, 8, RGB(31, 26, 8));
+    CreateTask(Task_OrbFlash, 0);
+    PlaySE(SE_M_ENCORE);
+}
+
+void Sigilbound_BeginSage(struct ScriptContext *ctx)
+{
+    // FadeOutBGM stops the song. FadeOutBGMTemporarily only pauses it, and a
+    // later warp then waits forever for that pause to become a stop.
+    FadeOutBGM(3);
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 | BLDCNT_TGT1_OBJ | BLDCNT_TGT2_BD);
+    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(9, 7));
+    gPlttBufferUnfaded[0] = RGB(28, 20, 4);
+    gPlttBufferFaded[0] = RGB(28, 20, 4);
+    PlaySE(SE_M_DETECT);
+}
+
+void Sigilbound_EndSage(struct ScriptContext *ctx)
 {
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
-    SetGpuReg(REG_OFFSET_BLDY, 0);
+    SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+    gPlttBufferUnfaded[0] = RGB_BLACK;
+    gPlttBufferFaded[0] = RGB_BLACK;
 }

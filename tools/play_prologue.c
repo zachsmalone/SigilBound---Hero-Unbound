@@ -21,15 +21,24 @@ static void shot(const char *path) {
     for (unsigned y = 0; y < gH; y++) {
         for (unsigned x = 0; x < gW; x++) {
             uint32_t c = gBuf[y * gW + x];
-            uint8_t r = (c >> 16) & 0xFF;
+            /* mGBA 32-bit pixels are 0x00BBGGRR. */
+            uint8_t r = c & 0xFF;
             uint8_t g = (c >> 8) & 0xFF;
-            uint8_t b = c & 0xFF;
+            uint8_t b = (c >> 16) & 0xFF;
             fputc(r, f);
             fputc(g, f);
             fputc(b, f);
         }
     }
     fclose(f);
+    FILE *raw = fopen("/tmp/rawpix.txt", "a");
+    if (raw) {
+        fprintf(raw, "%s", path);
+        for (int i = 0; i < 6; i++)
+            fprintf(raw, " %08X", gBuf[70 * gW + 16 + i]);
+        fprintf(raw, "\n");
+        fclose(raw);
+    }
     printf("shot %s at frame %d\n", path, gFrame);
 }
 
@@ -72,71 +81,68 @@ int main(int argc, char **argv) {
     printf("video %u x %u\n", gW, gH);
 
     char path[256];
-    run(90);
-    snprintf(path, sizeof path, "%s/01_title.ppm", dir);
+    run(80);
+    snprintf(path, sizeof path, "%s/title.ppm", dir);
     shot(path);
-
-    tap(GBA_KEY_START, 8, 90);
-    snprintf(path, sizeof path, "%s/02_menu.ppm", dir);
+    tap(GBA_KEY_START, 6, 70);
+    snprintf(path, sizeof path, "%s/menu.ppm", dir);
     shot(path);
-
-    tap(GBA_KEY_A, 8, 180);
-    snprintf(path, sizeof path, "%s/03_after_newgame.ppm", dir);
+    tap(GBA_KEY_A, 6, 140);
+    snprintf(path, sizeof path, "%s/who.ppm", dir);
     shot(path);
-
-    /* Two narration boxes, then the walk. */
+    tap(GBA_KEY_A, 6, 30);
     tap(GBA_KEY_A, 6, 50);
-    tap(GBA_KEY_A, 6, 360);
-    snprintf(path, sizeof path, "%s/04_after_walk.ppm", dir);
+    snprintf(path, sizeof path, "%s/naming.ppm", dir);
     shot(path);
-
-    tap(GBA_KEY_A, 6, 40);
-    snprintf(path, sizeof path, "%s/05_choice.ppm", dir);
+    tap(GBA_KEY_START, 6, 16);
+    tap(GBA_KEY_A, 6, 160);
+    snprintf(path, sizeof path, "%s/street.ppm", dir);
     shot(path);
-    tap(GBA_KEY_A, 6, 80);
-    snprintf(path, sizeof path, "%s/06_naming.ppm", dir);
+    tap(GBA_KEY_A, 5, 40);
+    tap(GBA_KEY_A, 5, 280);
+    snprintf(path, sizeof path, "%s/circle.ppm", dir);
     shot(path);
-
-    tap(GBA_KEY_START, 6, 20);
-    tap(GBA_KEY_A, 6, 120);
-    snprintf(path, sizeof path, "%s/07_hall.ppm", dir);
+    run(160);
+    snprintf(path, sizeof path, "%s/hall.ppm", dir);
     shot(path);
-
-    /* Ceremony boxes. Advance and sample a few. */
-    for (int i = 0; i < 28; i++) {
-        tap(GBA_KEY_A, 4, 36);
-        if (i == 8 || i == 16 || i == 20 || i == 24) {
-            snprintf(path, sizeof path, "%s/08_hall_%02d.ppm", dir, i);
+    for (int i = 0; i < 48; i++) {
+        tap(GBA_KEY_A, 4, 28);
+        if (i == 6 || i == 14 || i == 20 || i == 26 || i == 32 || i == 38 || i == 44) {
+            snprintf(path, sizeof path, "%s/line_%02d.ppm", dir, i);
             shot(path);
         }
     }
-    run(200);
-    snprintf(path, sizeof path, "%s/09_mid.ppm", dir);
-    shot(path);
-
-    for (int i = 0; i < 40; i++) {
-        tap(GBA_KEY_A, 4, 36);
-        if (i == 4 || i == 10 || i == 16 || i == 24 || i == 32) {
-            snprintf(path, sizeof path, "%s/10_late_%02d.ppm", dir, i);
-            shot(path);
-        }
-    }
-    for (int i = 0; i < 24; i++) {
-        tap(GBA_KEY_A, 4, 50);
-        snprintf(path, sizeof path, "%s/12_tail_%02d.ppm", dir, i);
+    for (int i = 0; i < 16; i++) {
+        tap(GBA_KEY_A, 4, 40);
+        snprintf(path, sizeof path, "%s/end_%02d.ppm", dir, i);
         shot(path);
     }
-    gCore->setKeys(gCore, 1u << GBA_KEY_DOWN);
+    gCore->setKeys(gCore, 1u << GBA_KEY_LEFT);
+    for (int i = 0; i < 40; i++) {
+        gCore->runFrame(gCore);
+        gFrame++;
+    }
+    gCore->setKeys(gCore, 0);
+    run(4);
+    snprintf(path, sizeof path, "%s/walked.ppm", dir);
+    shot(path);
+    for (int i = 0; i < 28; i++) {
+        tap(GBA_KEY_A, 4, 36);
+        if (i == 8 || i == 14 || i == 20 || i == 26) {
+            snprintf(path, sizeof path, "%s/town_%02d.ppm", dir, i);
+            shot(path);
+        }
+    }
+    run(180);
+    snprintf(path, sizeof path, "%s/town_final.ppm", dir);
+    shot(path);
+    gCore->setKeys(gCore, 1u << GBA_KEY_UP);
     for (int i = 0; i < 48; i++) {
         gCore->runFrame(gCore);
         gFrame++;
     }
     gCore->setKeys(gCore, 0);
-    run(8);
-    snprintf(path, sizeof path, "%s/13_walked.ppm", dir);
-    shot(path);
-    tap(GBA_KEY_A, 6, 40);
-    snprintf(path, sizeof path, "%s/14_hollis.ppm", dir);
+    snprintf(path, sizeof path, "%s/town_move.ppm", dir);
     shot(path);
     printf("done frame %d\n", gFrame);
     return 0;

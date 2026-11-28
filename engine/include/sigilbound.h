@@ -7,7 +7,9 @@ void CB2_SigilboundBoot(void);
 void CB2_SigilboundTitle(void);
 void Sigilbound_ApplyLook(struct ScriptContext *ctx);
 void Sigilbound_StartNaming(struct ScriptContext *ctx);
-void Sigilbound_DimHall(struct ScriptContext *ctx);
-void Sigilbound_UndimHall(struct ScriptContext *ctx);
+void Sigilbound_RefreshAvatar(struct ScriptContext *ctx);
+void Sigilbound_OrbFlash(struct ScriptContext *ctx);
+void Sigilbound_BeginSage(struct ScriptContext *ctx);
+void Sigilbound_EndSage(struct ScriptContext *ctx);
 
 #endif

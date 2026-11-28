@@ -11,6 +11,19 @@ EarthStreet_OnFrame:
 
 EarthStreet_EventScript_Prologue::
 	lockall
+	fadescreen FADE_TO_BLACK
+	setspeaker 0
+	msgbox EarthStreet_Text_WhoAreYou, MSGBOX_DEFAULT
+	dynmultipush EarthStreet_Text_Haru, 0
+	dynmultipush EarthStreet_Text_Mina, 1
+	dynmultistack 0, 0, TRUE, 2, FALSE, 0, 0
+	callnative Sigilbound_ApplyLook
+	callnative Sigilbound_StartNaming
+	waitstate
+	callnative Sigilbound_RefreshAvatar
+	setweather WEATHER_RAIN
+	doweather
+	fadescreen FADE_FROM_BLACK
 	applymovement LOCALID_PLAYER, EarthStreet_Movement_FaceUp
 	waitmovement 0
 	setspeaker 0
@@ -22,15 +35,9 @@ EarthStreet_EventScript_Prologue::
 	special DrawWholeMapView
 	playse SE_M_TELEPORT
 	waitse
-	delay 40
-	msgbox EarthStreet_Text_WhoAreYou, MSGBOX_DEFAULT
-	dynmultipush EarthStreet_Text_Haru, 0
-	dynmultipush EarthStreet_Text_Mina, 1
-	dynmultistack 0, 0, TRUE, 2, FALSE, 0, 0
-	callnative Sigilbound_ApplyLook
-	fadescreen FADE_TO_BLACK
-	callnative Sigilbound_StartNaming
-	waitstate
+	delay 30
+	callnative Sigilbound_OrbFlash
+	delay 20
 	setvar VAR_SIGIL_PROLOGUE, 1
 	warpsilent MAP_SUMMONING_HALL, 18, 6
 	waitstate
@@ -119,9 +126,16 @@ SummoningHall_EventScript_Ceremony::
 	playse SE_BALL_BOUNCE_4
 	msgbox SummoningHall_Text_P19, MSGBOX_DEFAULT
 	turnobject LOCALID_SIGIL_ORB, DIR_NORTH
+	playse SE_BALL_BOUNCE_1
+	delay 12
+	playse SE_BALL_BOUNCE_2
+	delay 12
+	playse SE_BALL_BOUNCE_3
+	delay 12
+	callnative Sigilbound_OrbFlash
 	playse SE_DING_DONG
 	waitse
-	callnative Sigilbound_DimHall
+	callnative Sigilbound_BeginSage
 	setspeaker SummoningHall_Name_Morvane
 	msgbox SummoningHall_Text_P20, MSGBOX_DEFAULT
 	msgbox SummoningHall_Text_P21, MSGBOX_DEFAULT
@@ -137,7 +151,7 @@ SummoningHall_EventScript_Ceremony::
 	setspeaker 0
 	msgbox SummoningHall_Text_P28, MSGBOX_DEFAULT
 	msgbox SummoningHall_Text_P29, MSGBOX_DEFAULT
-	callnative Sigilbound_UndimHall
+	callnative Sigilbound_EndSage
 	setspeaker SummoningHall_Name_Aldric
 	msgbox SummoningHall_Text_P30, MSGBOX_DEFAULT
 	msgbox SummoningHall_Text_P31, MSGBOX_DEFAULT

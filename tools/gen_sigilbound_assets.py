@@ -573,12 +573,15 @@ def build_tileset():
         tiles = []
         for sub in range(4):
             tid = i * 4 + sub
-            tiles.append(tid)  # palette 0
-        # bottom layer TL TR BL BR, top layer empty
+            # Secondary tiles live at VRAM 512+. Palette 6 is the first secondary palette.
+            tiles.append((tid + 512) | (6 << 12))
         words = tiles + [0, 0, 0, 0]
         struct.pack_into("<8H", meta, i * 16, *words)
-        # behavior 0, layer normal
-        struct.pack_into("<H", attr, i * 2, 0)
+        behavior = {
+            "cobble": 27,  # MB_PUDDLE, wet-street footsteps
+            "grass": 7,    # MB_SHORT_GRASS, no wild battle
+        }.get(METATILES[i], 0)
+        struct.pack_into("<H", attr, i * 2, behavior)
     (folder / "metatiles.bin").write_bytes(meta)
     (folder / "metatile_attributes.bin").write_bytes(attr)
 
@@ -1076,10 +1079,14 @@ def write_title():
 
 
 def main():
+    import rs_pixels
+    rs_pixels.install(globals())
     build_tileset()
     write_sprites()
     write_maps()
     write_title()
+    rs_pixels.recolor_ui(ENGINE)
+    rs_pixels.recolor_menu(ENGINE)
     # preview sheet for a quick visual check
     preview = Image.open(ENGINE / "graphics/object_events/pics/people/brendan/walking.png")
     preview.save(ROOT / "docs/screenshots/preview_haru.png")

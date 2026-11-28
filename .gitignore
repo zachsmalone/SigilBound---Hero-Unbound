@@ -3,3 +3,6 @@
 *.sav
 *.sa1
 *.ss0
+
+__pycache__/
+*.pyc

@@ -9345,7 +9345,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Unused1",
+      "secondary_tileset": "gTileset_SigilHall",
       "border_filepath": "data/layouts/SummoningHall/border.bin",
       "blockdata_filepath": "data/layouts/SummoningHall/map.bin",
       "layout_version": "emerald"
@@ -9371,7 +9371,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Unused1",
+      "secondary_tileset": "gTileset_SigilTown",
       "border_filepath": "data/layouts/Thistlebrook/border.bin",
       "blockdata_filepath": "data/layouts/Thistlebrook/map.bin",
       "layout_version": "emerald"

@@ -1541,3 +1541,37 @@ const struct Tileset gTileset_HallOfFame =
 };
 
 #endif // IS_FRLG
+
+const struct Tileset gTileset_SigilHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PorytilesManaged_SigilHall,
+    .palettes = gTilesetPalettes_PorytilesManaged_SigilHall,
+    .metatiles = gMetatiles_PorytilesManaged_SigilHall,
+    .metatileAttributes = gMetatileAttributes_PorytilesManaged_SigilHall,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SigilTown =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PorytilesManaged_SigilTown,
+    .palettes = gTilesetPalettes_PorytilesManaged_SigilTown,
+    .metatiles = gMetatiles_PorytilesManaged_SigilTown,
+    .metatileAttributes = gMetatileAttributes_PorytilesManaged_SigilTown,
+    .callback = NULL,
+};
+
+/* Partner primary for the porytiles compile. No map uses it. */
+const struct Tileset gTileset_SigilBlank =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_PorytilesManaged_SigilBlank,
+    .palettes = gTilesetPalettes_PorytilesManaged_SigilBlank,
+    .metatiles = gMetatiles_PorytilesManaged_SigilBlank,
+    .metatileAttributes = gMetatileAttributes_PorytilesManaged_SigilBlank,
+    .callback = NULL,
+};

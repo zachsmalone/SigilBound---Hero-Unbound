@@ -8,6 +8,7 @@ The downscaled character sprites are derivatives of Liberated Pixel Cup layers. 
 
 - Town, trees, roofs, and the rainy street. Author: surt (Carl Olsson). License: CC0. https://opengameart.org/content/town-tiles
 - Hall floors, walls, rugs, and torches. Authors: DragonDePlatino and DawnBringer. License: CC-BY 4.0. Credit DawnBringer for the palette, as the author requires. https://opengameart.org/content/dawnlike-16x16-universal-rogue-like-tileset-v181
+- The throne hall (`gTileset_SigilHall`) and Thistlebrook (`gTileset_SigilTown`) were compiled with porytiles from those two sheets. The hall layers are marble, a carpet runner, shaded pillars, banners, and lit windows. The town layers are grass, dirt-path edges, flowers, fences, mixed trees, cliff edges, and roof tiles with the grass showing through the eave.
 
 ## Character layers
 
@@ -109,12 +110,12 @@ Source: https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character
 
 ## Toolkit audit
 
-Each repo below was checked before any asset or tool output went into the game. Allowed licenses for shipped assets: CC0, CC-BY, CC-BY-SA, OGA-BY, MIT, zlib, OFL, or an explicit free-use grant. A tool whose own license is outside that list was not vendored. Running it locally does not put the ROM under that license, and it was only run when the output is our own data.
+Each repo below was checked before any asset or tool output went into the game. Allowed licenses for anything shipped in the ROM or the repo: CC0, CC-BY, CC-BY-SA, OGA-BY, MIT, zlib, OFL, or an explicit free-use grant. GPL and LGPL tools may be run and not vendored. Their output is our own data and is not covered by the tool's license.
 
 Used:
 
 - rh-hideout/pokeemerald-expansion. Engine. The ROM is a build of this decomp. No extra assets were copied out of it for the fantasy art.
-- grunt-lucas/porytiles, MIT. Tileset compiler. Not run this pass. The town, hall, and path metatiles are already packed from the CC0 and CC-BY sheets in `tools/licensed_art.py`. Recompiling those working maps through a new tileset project would have replaced a known-good layout. New tilesets should go through porytiles instead of another hand-packed metatile pass.
+- grunt-lucas/porytiles, MIT. Tileset compiler, not shipped in the ROM. Version 2.0.0 compiled `gTileset_SigilHall` and `gTileset_SigilTown` from `tools/porytiles_layers.py`. The empty partner primary `gTileset_SigilBlank` exists only so that compile has a managed primary to pair against. No map uses it.
 - huderlem/poryscript, MIT. Used, as listed under Tools.
 - ipatix/midi2agb, MIT. Not swapped in. The published release is a Windows build, and this machine is Linux. The songs already convert with the mid2agb that pokeemerald-expansion vendors. The MIDI files and the GBA songs are original.
 - Loxed/porypal, GPL 3.0. Used as a local palette tool. Not vendored. See Tools.
@@ -125,10 +126,10 @@ Used:
 
 Skipped, and why:
 
-- huderlem/porymap, LGPL-3.0. LGPL is not on the asset allow-list, so the editor was not vendored and not run. The maps are already in the JSON layout porymap reads (`data/maps/*/map.json`).
+- huderlem/porymap, LGPL-3.0. Not vendored. Not run this pass. The maps are already in the JSON layout it reads, and the new hall and town layouts were written straight into `map.bin` from the porytiles metatile indices.
 - huderlem/poryaaaa, MIT (the GitHub license API said "Other"; the LICENSE file in the repo is MIT). It is a desktop m4a synth and CLAP plugin for composing against voicegroups. It does not change ROM data. It was not run. The songs already play through the vendored mid2agb path.
 - eagredev/TORCH. No LICENSE file. The README says the source is not open source, redistribution is not allowed, and an MIT license is only planned. Skipped.
-- CompuMaxx/gba-background-studio, GPL-3.0. GPL is outside the asset allow-list, so the tool was not vendored and not run. The title screen is still the original night collage from the CC0 town tiles and the CC-BY hall tiles. The bag, party, summary, save, and naming screens still use the engine frames, recolored navy and gold.
+- CompuMaxx/gba-background-studio, GPL-3.0. Not vendored, and not run yet. The title screen is still the night collage from the CC0 town tiles and the CC-BY hall tiles. The bag, party, summary, save, and naming screens still use the engine frames, recolored navy and gold.
 - SpriteCook/spritecook-free-game-assets, CC0 1.0. License is fine. Skipped for style. The pack is AI-made isometric buildings, chunky characters, and icons. None of it is 16x16 top-down GBA tiles, and dropping it in would break the one palette the towns already share.
 - GDQuest/game-sprites, CC0 (stated in the README; the GitHub license API returned nothing). License is fine. Skipped for style. The character files are flat prototype blobs, not a fantasy walk cycle.
 

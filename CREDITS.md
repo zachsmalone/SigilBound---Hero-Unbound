@@ -4,6 +4,10 @@ The prologue is an original story. The pictures below are other people's art, us
 
 The downscaled character sprites are derivatives of Liberated Pixel Cup layers. Those layers are offered under CC-BY-SA 3.0, OGA-BY 3.0, and GPL 3.0. The strictest of those, for the sheets we used, is CC-BY-SA. Anyone who takes the character sprites out of this ROM and changes them has to keep them under CC-BY-SA 4.0 or later, and keep these credits. The rest of the game (story, music, code changes) is not placed under that share-alike by this file.
 
+## Beast sprites
+
+The fifteen prologue beasts have original art drawn in code by `tools/sigil_beasts_art.py` (front, back, icon, and palettes in `engine/graphics/pokemon/sigil/`). It is original work and uses no third-party or Pokémon graphics. Battle cries still use the engine's placeholder cries and are not replaced yet.
+
 ## Town and interior tiles
 
 - Town, trees, roofs, and the rainy street. Author: surt (Carl Olsson). License: CC0. https://opengameart.org/content/town-tiles

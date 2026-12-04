@@ -1,0 +1,15 @@
+emberkit 0
+tidepup 0
+seedrake 1
+burrowbun 2
+chirpwing 2
+slimeling 1
+lumifly 0
+ripplet 2
+grubgob 1
+wispet 2
+pixling 0
+fernfawn 1
+ashpup 0
+delvemole 1
+pebbrute 2

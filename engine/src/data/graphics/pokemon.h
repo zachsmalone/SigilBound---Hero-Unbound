@@ -27684,3 +27684,21 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp");
+
+    const u32 gMonFrontPic_Emberkit[] = INCGFX_U32("graphics/pokemon/emberkit/front.png", ".4bpp.smol");
+    const u16 gMonPalette_Emberkit[] = INCGFX_U16("graphics/pokemon/emberkit/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Emberkit[] = INCGFX_U32("graphics/pokemon/emberkit/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Emberkit[] = INCGFX_U16("graphics/pokemon/emberkit/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Emberkit[] = INCGFX_U8("graphics/pokemon/emberkit/icon.png", ".4bpp");
+
+    const u32 gMonFrontPic_Tidepup[] = INCGFX_U32("graphics/pokemon/tidepup/front.png", ".4bpp.smol");
+    const u16 gMonPalette_Tidepup[] = INCGFX_U16("graphics/pokemon/tidepup/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Tidepup[] = INCGFX_U32("graphics/pokemon/tidepup/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Tidepup[] = INCGFX_U16("graphics/pokemon/tidepup/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Tidepup[] = INCGFX_U8("graphics/pokemon/tidepup/icon.png", ".4bpp");
+
+    const u32 gMonFrontPic_Seedrake[] = INCGFX_U32("graphics/pokemon/seedrake/front.png", ".4bpp.smol");
+    const u16 gMonPalette_Seedrake[] = INCGFX_U16("graphics/pokemon/seedrake/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Seedrake[] = INCGFX_U32("graphics/pokemon/seedrake/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Seedrake[] = INCGFX_U16("graphics/pokemon/seedrake/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Seedrake[] = INCGFX_U8("graphics/pokemon/seedrake/icon.png", ".4bpp");

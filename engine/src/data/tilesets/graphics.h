@@ -3061,7 +3061,7 @@ const u16 gTilesetPalettes_PorytilesManaged_SigilHall[][16] =
     INCGFX_U16("data/tilesets/secondary/sigil_hall/porytiles_bin/palettes/15.pal", ".gbapal")
 };
 
-const u32 gTilesetTiles_PorytilesManaged_SigilTown[] = INCGFX_U32("data/tilesets/secondary/sigil_town/porytiles_bin/tiles.png", ".4bpp.fastSmol", "-num_tiles 96 -Wnum_tiles");
+const u32 gTilesetTiles_PorytilesManaged_SigilTown[] = INCGFX_U32("data/tilesets/secondary/sigil_town/porytiles_bin/tiles.png", ".4bpp.fastSmol", "-num_tiles 144 -Wnum_tiles");
 
 const u16 gTilesetPalettes_PorytilesManaged_SigilTown[][16] =
 {

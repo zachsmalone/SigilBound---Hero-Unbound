@@ -1,6 +1,6 @@
 # Art credits
 
-The prologue is an original story. The pictures below are other people's art, used under the licenses named here. No Nintendo, Game Freak, or Pokémon tiles or sprites are included.
+The prologue is an original story. The pictures below are other people's art, used under the licenses named here, except the three starter sprites, which are original. No Nintendo, Game Freak, or Pokémon tiles are included. Emberkit, Tidepup, and Seedrake no longer use Hoenn pictures. The other twelve slice beasts still do.
 
 The downscaled character sprites are derivatives of Liberated Pixel Cup layers. Those layers are offered under CC-BY-SA 3.0, OGA-BY 3.0, and GPL 3.0. The strictest of those, for the sheets we used, is CC-BY-SA. Anyone who takes the character sprites out of this ROM and changes them has to keep them under CC-BY-SA 4.0 or later, and keep these credits. The rest of the game (story, music, code changes) is not placed under that share-alike by this file.
 
@@ -8,7 +8,10 @@ The downscaled character sprites are derivatives of Liberated Pixel Cup layers. 
 
 - Town, trees, roofs, and the rainy street. Author: surt (Carl Olsson). License: CC0. https://opengameart.org/content/town-tiles
 - Hall floors, walls, rugs, and torches. Authors: DragonDePlatino and DawnBringer. License: CC-BY 4.0. Credit DawnBringer for the palette, as the author requires. https://opengameart.org/content/dawnlike-16x16-universal-rogue-like-tileset-v181
-- The throne hall (`gTileset_SigilHall`) and Thistlebrook (`gTileset_SigilTown`) were compiled with porytiles. The hall slabs, carpet, and wall blocks are arranged from DawnLike's solid DawnBringer swatches. The scalloped floor tile in that sheet reads as a fan of triangles, so it is not used. The town road is dirt mixed from surt's CC0 palette, because surt's stone tile reads as a brick wall when it is used as a path.
+- The throne hall (`gTileset_SigilHall`) was compiled with porytiles from DawnLike swatches. The scalloped floor tile in that sheet reads as a fan of triangles, so it is not used.
+- Thistlebrook's outdoor map uses Ninja Adventure by Pixel-Boy and AAA. License: CC0. https://pixel-boy.itch.io/ninja-adventure-asset-pack and the Godot project https://github.com/pixel-boy/NinjaAdventure (`content/map/tileset_village.png`). Cottages and round trees are those pixels, reduced to one 16-colour palette. Grass, the dirt road and its light edge, the pond, fences, the well, the market stall, and the guild sign are drawn for this project in those same colours.
+- Emberkit, Tidepup, and Seedrake front, back, and icon sprites are original drawings for this project. The other twelve slice beasts still use borrowed Hoenn pictures.
+- The dialogue font was not replaced. Nb Pixel Font Bundle and Slime's 2-Shade fonts are itch downloads, and the page text I could fetch did not include a license file I could check. The engine's text box is its own glyph sheet, not a drop-in 8x8 PNG.
 
 ## Character layers
 
@@ -46,7 +49,10 @@ Source: https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character
   - Authors: Benjamin K. Smith (BenCreating),bluecarrot16,TheraHedwig,Evert,MuffinElZangano,Durrani,Pierre Vigier (pvigier),ElizaWy,Matthew Krohn (makrohn),Johannes Sjölund (wulax),Stephen Challener (Redshrike)
   - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
   - https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
-- `torso/clothes/robe/female/walk/blue.png`: used, but not listed in CREDITS.csv. Treat as CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0 with the LPC authors.
+- `torso/clothes/robe/female/walk/blue.png`: a recolor of `torso/clothes/robe/female/walk.png`. That sheet is in CREDITS.csv.
+  - Authors: Luke Mehl
+  - Licenses: CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/female-mage-clothing-set
 - `hair/bangslong/adult/walk.png`
   - Authors: JaidynReiman,Manuel Riecke (MrBeast)
   - Licenses: CC-BY-SA 3.0,GPL 3.0
@@ -55,9 +61,18 @@ Source: https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character
   - Authors: Napsio (Vitruvian Studio),JaidynReiman,bluecarrot16,Michael Whitlock (bigbeargames),Johannes Sjölund (wulax)
   - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
   - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
-- `hat/formal/crown/adult/walk/crown_gold.png`: used, but not listed in CREDITS.csv. Treat as CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0 with the LPC authors.
-- `torso/clothes/robe/female/walk/white.png`: used, but not listed in CREDITS.csv. Treat as CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0 with the LPC authors.
-- `hair/xlong/female/walk.png`: used, but not listed in CREDITS.csv. Treat as CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0 with the LPC authors.
+- `hat/formal/crown/adult/walk/crown_gold.png`: a recolor of `hat/formal/crown/adult/walk.png`, which is in CREDITS.csv.
+  - Authors: DarkwallLKE, Charles Sanchez (CharlesGabriel)
+  - Licenses: CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/lpc-crown
+- `torso/clothes/robe/female/walk/white.png`: a recolor of the same robe sheet as the blue one.
+  - Authors: Luke Mehl
+  - Licenses: CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/female-mage-clothing-set
+- `hair/xlong/female/walk.png`: not a separate CREDITS.csv row. The xlong walk sheets that are listed are `hair/xlong/adult/fg/walk.png` and `hair/xlong/adult/bg/walk.png`.
+  - Authors: JaidynReiman, Nila122
+  - Licenses: OGA-BY 3.0, CC-BY-SA 3.0, GPL 2.0, GPL 3.0
+  - https://opengameart.org/content/lpc-expanded-xlong-hair
 - `cape/tattered/bg/walk.png`
   - Authors: Nila122,JaidynReiman
   - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
@@ -86,12 +101,18 @@ Source: https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character
   - Authors: bluecarrot16,JaidynReiman,Michael Whitlock (bigbeargames),Matthew Krohn (makrohn),Johannes Sjölund (wulax)
   - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
   - https://opengameart.org/content/lpc-medieval-fantasy-character-sprites
-- `torso/clothes/robe/female/walk/purple.png`: used, but not listed in CREDITS.csv. Treat as CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0 with the LPC authors.
+- `torso/clothes/robe/female/walk/purple.png`: a recolor of the same robe sheet.
+  - Authors: Luke Mehl
+  - Licenses: CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/female-mage-clothing-set
 - `hair/shoulderl/adult/fg/walk.png`
   - Authors: JaidynReiman,Lanea Zimmerman (Sharm),Manuel Riecke (MrBeast)
   - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0
   - https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
-- `torso/clothes/robe/female/walk/red.png`: used, but not listed in CREDITS.csv. Treat as CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0 with the LPC authors.
+- `torso/clothes/robe/female/walk/red.png`: a recolor of the same robe sheet.
+  - Authors: Luke Mehl
+  - Licenses: CC-BY-SA 3.0, GPL 3.0
+  - https://opengameart.org/content/female-mage-clothing-set
 - `legs/formal/male/walk.png`
   - Authors: bluecarrot16,JaidynReiman,ElizaWy,Johannes Sjölund (wulax),Stephen Challener (Redshrike)
   - Licenses: OGA-BY 3.0,CC-BY-SA 3.0,GPL 3.0

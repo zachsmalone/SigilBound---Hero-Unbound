@@ -699,27 +699,17 @@ def main():
     hall_dir = ENGINE / "data/tilesets/secondary/sigil_hall"
     town_dir = ENGINE / "data/tilesets/secondary/sigil_town"
     hall.write(hall_dir)
-    town.write(town_dir)
     print("hall metatiles", hall.names)
-    print("town metatiles", town.names)
+    print("town is authored by tools/author_thistlebrook.py and is left alone")
     compile_tileset("gTileset_SigilHall")
-    compile_tileset("gTileset_SigilTown")
     force_secondary_palettes(hall_dir / "porytiles_bin/metatiles.bin")
-    force_secondary_palettes(town_dir / "porytiles_bin/metatiles.bin")
     ensure_gbapal(hall_dir)
-    ensure_gbapal(town_dir)
     ensure_gbapal(ENGINE / "data/tilesets/primary/sigil_blank")
     hall_rows, hall_border = paint_hall(hall)
-    town_rows, town_border = paint_town(town)
     write_bin(ENGINE / "data/layouts/SummoningHall/map.bin", hall_rows, hall_border)
-    write_bin(ENGINE / "data/layouts/Thistlebrook/map.bin", town_rows, town_border)
     point_layouts()
     # Full-map previews composited from the source layers, for the before/after set.
-    for cat, rows, dest in (
-        (hall, hall_rows, ROOT / "docs/screenshots/hall_after.png"),
-        (town, town_rows, ROOT / "docs/screenshots/town_after.png"),
-    ):
-        render_map(cat, rows, dest)
+    render_map(hall, hall_rows, ROOT / "docs/screenshots/hall_after.png")
     print("porytiles layers written")
 
 

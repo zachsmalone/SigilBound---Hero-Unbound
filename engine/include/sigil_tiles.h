@@ -1,0 +1,6 @@
+#ifndef GUARD_SIGIL_TILES_H
+#define GUARD_SIGIL_TILES_H
+#define SIGIL_FLOWER_TILE (512 + 12)
+#define SIGIL_WATER_TILE (512 + 68)
+#define SIGIL_FLAME_TILE (512 + 136)
+#endif
